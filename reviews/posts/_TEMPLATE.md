@@ -42,3 +42,5 @@ Your criteria, in your words.
 ## The bottom line
 
 Restate the verdict.
+
+<!-- Cover style: use a topic-specific 16:9 editorial illustration in img/posts, with a dark grid, neon accents, and simple household objects. A cover is an illustration, not a photo of a specific product. Set cover and cover_alt in the front matter. Keep useful verified product photos or explanatory diagrams in the story body when needed. -->

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="Everyday gear by an apartment door" style="--a:#ffdb6c;--b:#7ad5f5">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffdb6c" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M456 330V64h149v266M477 330V89h107v241" fill="#1b303d"/><circle cx="562" cy="213" r="5" fill="var(--a)"/>
+<path d="M99 324V161h130v163m-143-163h157M102 237h124" stroke="var(--b)"/><path d="M129 159v-29h65v29M147 130v-17h28v17" fill="#304553"/>
+<path d="M307 205q9-50 36-50t36 50m-76 3h79l20 35v79H282v-79z" fill="#24435a" stroke="var(--b)"/><rect x="306" y="252" width="71" height="49" rx="9" fill="#516d66" stroke="var(--a)"/>
+<path d="M133 217l-10-22 12-7 10 12h48v14h-12v10h-12v-10z" stroke="var(--a)" fill="#7b5425"/><path d="M66 331h600" stroke="#728a94"/><path d="M627 195h19m-9-9v18" stroke="var(--a)"/></g></svg>

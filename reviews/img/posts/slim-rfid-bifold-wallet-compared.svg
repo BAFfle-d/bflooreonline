@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="Illustration of a slim wallet, cards and folded cash" style="--a:#ffd483;--b:#89dbc6">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffd483" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M409 100l139 35-28 112-139-35z" fill="#365447" stroke="var(--b)"/><path d="M430 129l92 22m-105 66 91 22" stroke="var(--b)"/>
+<path d="M182 104h139a12 12 0 0 1 12 12v96H170v-96a12 12 0 0 1 12-12z" fill="#425b66" stroke="var(--b)"/><path d="M205 136h86m-86 20h61" stroke="var(--b)"/>
+<rect x="141" y="182" width="371" height="126" rx="21" fill="#57443f" stroke="var(--a)"/><path d="M321 185v121m21-93h141m-141 29h141m-141 30h123" stroke="var(--a)"/><rect x="162" y="213" width="135" height="63" rx="7" stroke="var(--b)"/>
+</g></svg>

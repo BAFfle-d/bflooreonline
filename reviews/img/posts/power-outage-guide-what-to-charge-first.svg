@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="Illustration of a phone, a lantern and a small solar panel" style="--a:#ffd483;--b:#7bdcff">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffd483" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M76 314h566" stroke="var(--b)"/><rect x="106" y="142" width="94" height="147" rx="13" fill="#1f4155" stroke="var(--b)"/>
+<path d="M128 167h50m-35 97h18" stroke="var(--b)"/><path d="M149 194l-10 24h20l-12 22" stroke="var(--a)"/>
+<path d="M273 149v-23a36 36 0 0 1 72 0v23m-78 0h85l10 22v107h-105V171z" fill="#544537" stroke="var(--a)"/>
+<path d="M274 179h71v59h-71z" fill="#bb8549" stroke="var(--a)"/><path d="M283 255h50" stroke="var(--a)"/>
+<path d="M431 163h178l-24 109H407z" fill="#284866" stroke="var(--b)"/>
+<path d="M424 192h174m-182 39h174m-111-68-24 109m89-109-24 109m-14 0 24 26h-73l21-26" stroke="var(--b)"/>
+</g></svg>

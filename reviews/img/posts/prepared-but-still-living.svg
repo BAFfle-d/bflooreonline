@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="A phone, keys and a list by the door" style="--a:#ffc780;--b:#7ad5f5">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffc780" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="103" y="83" width="196" height="218" rx="18" fill="#293d4a"/><rect x="121" y="101" width="160" height="181" rx="9" stroke="var(--b)"/><path d="M150 138h110m-97 41h81m-81 40h81m-81 38h68" stroke="var(--b)"/><circle cx="146" cy="179" r="4" fill="var(--a)"/><circle cx="146" cy="219" r="4" fill="var(--a)"/><circle cx="146" cy="257" r="4" fill="var(--a)"/>
+<rect x="353" y="112" width="95" height="163" rx="15" fill="#144258" stroke="var(--b)"/><path d="M374 143h53m-29 101h6" stroke="var(--b)"/><circle cx="516" cy="228" r="26" fill="#715340" stroke="var(--a)"/><path d="M534 210l61-61 18 18-15 15-12-3v12l-16 16" stroke="var(--a)"/></g></svg>

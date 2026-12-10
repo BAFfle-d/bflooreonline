@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="A motel microwave with a bowl and shelf-stable food" style="--a:#ffd995;--b:#92e3c5">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffd995" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="91" y="80" width="384" height="153" rx="18" fill="#3b3745" stroke="var(--a)"/><rect x="106" y="97" width="271" height="116" rx="10" fill="#282633" stroke="var(--a)"/><path d="M399 124h48m-47 33h11m15 0h19m-44 25h46" stroke="var(--a)"/>
+<path d="M255 270h162q-17 51-79 51t-83-51z" fill="#3b5e60" stroke="var(--b)"/><path d="M310 248q-16-16 1-30m33 30q-16-16 1-30" stroke="var(--b)"/>
+<path d="M503 199h89l12 26v95H492v-95z" fill="#6d4634" stroke="var(--a)"/><path d="M515 254h68m-53 22h37" stroke="var(--a)"/></g></svg>

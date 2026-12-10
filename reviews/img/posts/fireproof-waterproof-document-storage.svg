@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="A document pouch next to an open home safe" style="--a:#ffc889;--b:#80dcf8">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffc889" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="70" y="80" width="260" height="218" rx="16" fill="#2d3a46" stroke="var(--b)"/><rect x="89" y="100" width="221" height="175" rx="12" fill="#162732" stroke="#58727f"/><path d="M104 233h181M118 228v-59h152v59" stroke="var(--b)"/><path d="M366 179h222l27 28v71H366z" fill="#374553" stroke="var(--a)"/><path d="M366 208h249m-51 0v23h16" stroke="var(--a)"/><path d="M420 177v-56h117v56m-95-27h69" stroke="var(--b)"/></g></svg>

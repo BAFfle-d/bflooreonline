@@ -2,9 +2,13 @@
    reviews.bfloore.online — the only file you should need to edit
    besides the posts themselves.
    ============================================================ */
+const missionLines = ['Be prepared at home.', 'Be ready to go.'];
 module.exports = {
   siteTitle: 'b. floore reviews',
-  siteTagline: 'Tested, argued over, and written up by someone who reads the fine print.',
+  siteTagline: 'Practical guides and honest comparisons from someone who reads the fine print.',
+  mission: missionLines.join(' '),
+  missionLines,
+  missionDetail: 'Make a plan with what you already have, spot what’s missing, and choose things you’ll actually use.',
   siteUrl: 'https://reviews.bfloore.online',
   hubUrl: 'https://www.bfloore.online',
   author: 'b. floore',

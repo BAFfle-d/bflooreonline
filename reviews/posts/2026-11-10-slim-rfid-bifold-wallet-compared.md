@@ -2,10 +2,13 @@
 title: Our Slim RFID Bifold Wallet, Compared With Three Amazon Wallets
 niche: home
 summary: Why we carry our $21.99 Slim RFID Bifold Wallet, and how it stacks up against Amazon wallets at about $13, $20 and $65.
-cover: img/posts/2026-11-10-slim-rfid-bifold-wallet-compared.png
-cover_alt: Slim RFID wallet in black PU leather with cards in the front slots
+updated: 2026-12-09
+byline: Barry Floore and the stashandset.com team
+tags: safety-security,bags-documents
+cover: img/posts/slim-rfid-bifold-wallet-compared.svg
+cover_alt: Illustration of a slim wallet, cards and folded cash
 ---
-*This post contains affiliate links. If you buy through them, StashAndSet may earn a small commission at no extra cost to you. As an Amazon Associate, StashAndSet earns from qualifying purchases.*
+**Disclosure:** I own Stash & Set. If you buy from my store, my business benefits. Some links in this post are affiliate links, which are marked.
 
 *Use it every day. Rely on it when it counts.*
 
@@ -73,5 +76,3 @@ Whichever wallet you carry, a few small additions make it more useful on an ordi
 Set it up once and then go about your day.
 
 **Use it every day. Rely on it when it counts.**
-
-*The StashandSet.com Team, approved by Barry Floore*

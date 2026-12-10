@@ -80,18 +80,42 @@ function tagAmazon(href) {
 function render(md) {
   let affiliate = false;
   const r = new marked.Renderer();
-  r.link = (href, title, text) => {
+  r.link = function ({ href, title, text, tokens, autolink }) {
+    const label = autolink ? esc(text) : this.parser.parseInline(tokens);
     const ext = /^https?:/.test(href);
     if (ext && isAffiliate(href)) {
       affiliate = true;
       return '<a href="' + esc(tagAmazon(href)) + '"' + (title ? ' title="' + esc(title) + '"' : '') +
-        ' rel="sponsored nofollow noopener" target="_blank" class="aff">' + text + '<span class="aff-tag">affiliate</span></a>';
+        ' rel="sponsored nofollow noopener" target="_blank" class="aff">' + label + '<span class="aff-tag">affiliate</span></a>';
     }
-    return '<a href="' + esc(href) + '"' + (title ? ' title="' + esc(title) + '"' : '') + (ext ? ' rel="noopener" target="_blank"' : '') + '>' + text + '</a>';
+    return '<a href="' + esc(href) + '"' + (title ? ' title="' + esc(title) + '"' : '') + (ext ? ' rel="noopener" target="_blank"' : '') + '>' + label + '</a>';
   };
-  r.image = (href, title, text) => '<figure><img src="' + esc(href) + '" alt="' + esc(text) + '" loading="lazy">' + (title ? '<figcaption>' + esc(title) + '</figcaption>' : '') + '</figure>';
+  r.image = ({ href, title, text }) => '<figure><img src="' + esc(href) + '" alt="' + esc(text) + '" loading="lazy">' + (title ? '<figcaption>' + esc(title) + '</figcaption>' : '') + '</figure>';
   const html = marked.parse(md, { renderer: r, mangle: false, headerIds: false });
   return { html, affiliate };
+}
+
+/* Match the live Stash & Set guide aisle. Priority Bag is separate
+   from the article's level and category. Add new levels only after
+   Stash & Set adopts them. */
+const reviewTags = {
+  'priority-bag': { label: 'Priority Bag', group: 'Priority', color: 'red', desc: 'Stories about items on the Stash & Set Essential Pack list.' },
+  'everyday-basics': { label: 'Red: Everyday Basics', group: 'Level', color: 'red', desc: 'Everyday essentials including food and water.' },
+  'safety-security': { label: 'Blue: Safety & Security', group: 'Level', color: 'blue', desc: 'Lighting, information, care, weather and getting safely from one place to another.' },
+  'food-water': { label: 'Food & Water', group: 'Topic' },
+  'light-power': { label: 'Light & Power', group: 'Topic' },
+  'communication': { label: 'Communication', group: 'Topic' },
+  'first-aid-medications': { label: 'First Aid & Medications', group: 'Topic' },
+  'travel-weather': { label: 'Travel & Weather', group: 'Topic' },
+  'bags-documents': { label: 'Bags & Documents', group: 'Topic' }
+};
+const tagURL = (id) => '/tag/' + id + '/';
+function reviewTag(id, linked = true, current = false) {
+  const t = reviewTags[id];
+  const classes = 'review-tag' + (t.color ? ' tag-' + t.color : '') + (current ? ' tag-current' : '');
+  return linked
+    ? `<a class="${classes}" href="${tagURL(id)}"${current ? ' aria-current="page"' : ''}>${esc(t.label)}</a>`
+    : `<span class="${classes}">${esc(t.label)}</span>`;
 }
 
 /* ---------- read posts ---------- */
@@ -124,6 +148,10 @@ for (const file of (fs.existsSync(SRC) ? fs.readdirSync(SRC) : []).sort()) {
     }
   }
   const coverSrc = !cover ? '' : /^https?:\/\//.test(cover) ? cover : '/' + cover.replace(/^\//, '');
+  const tags = [...new Set((meta.tags || '').split(',').map((v) => v.trim()).filter(Boolean))];
+  for (const id of tags) {
+    if (!Object.hasOwn(reviewTags, id)) throw new Error(file + ': unknown review tag ' + id);
+  }
   const words = body.split(/\s+/).filter(Boolean).length;
   posts.push({
     file, date, slug,
@@ -133,8 +161,9 @@ for (const file of (fs.existsSync(SRC) ? fs.readdirSync(SRC) : []).sort()) {
     cover: coverSrc,
     coverAbs: !coverSrc ? '' : /^https?:/.test(coverSrc) ? coverSrc : CFG.siteUrl + coverSrc,
     coverAlt: meta.cover_alt || meta.title,
-    updated: meta.updated || '',
-    html, affiliate,
+    updated: /^\d{4}-\d{2}-\d{2}$/.test(meta.updated || '') && meta.updated >= date ? meta.updated : '',
+    byline: meta.byline || '',
+    html, affiliate, tags,
     minutes: Math.max(1, Math.round(words / 230)),
     url: '/posts/' + slug + '/'
   });
@@ -182,12 +211,13 @@ ${body}
 </html>`;
 }
 
-function card(p) {
+function card(p, heading = 'h2') {
   return `<a class="card" href="${p.url}" data-niche="${esc(nicheSlug(p.niche))}">
-  ${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.coverAlt)}" loading="lazy">` : `<div class="ph">${esc(nicheLabel(p.niche))}</div>`}
+  ${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy">` : `<div class="ph">${esc(nicheLabel(p.niche))}</div>`}
   <div class="c-in">
     <div class="meta"><span class="niche">${esc(nicheLabel(p.niche))}</span><time datetime="${p.date}">${fmtDate(p.date)}</time></div>
-    <h2>${esc(p.title)}</h2>
+    <${heading}>${esc(p.title)}</${heading}>
+    ${p.tags.length ? `<span class="review-tags">${p.tags.map((id) => reviewTag(id, false)).join('')}</span>` : ''}
     <p>${esc(p.summary)}</p>
     <span class="more">Read · ${p.minutes} min →</span>
   </div>
@@ -204,25 +234,80 @@ const chips = niches.length > 1
   ? `<div class="chips"><a class="chip on" href="/">All <b>${posts.length}</b></a>${niches.map((n) => `<a class="chip" href="/niche/${nicheSlug(n)}/">${esc(nicheLabel(n))} <b>${posts.filter((p) => p.niche === n).length}</b></a>`).join('')}</div>`
   : '';
 
-function listPage(list, heading, sub, canonical, activeNiche) {
-  const ch = chips.replace(/class="chip on"/, activeNiche ? 'class="chip"' : 'class="chip on"')
+const activeTags = Object.keys(reviewTags).filter((id) => posts.some((p) => p.tags.includes(id)));
+function tagPicker(activeTag) {
+  if (!activeTags.length) return '';
+  const groups = ['Priority', 'Level', 'Topic'];
+  return `<nav class="tag-picker" aria-label="Preparedness topics">${groups.map((group) => {
+    const tags = activeTags.filter((id) => reviewTags[id].group === group);
+    return tags.length ? `<div class="tag-group"><span class="tag-label">${esc(group)}</span><div class="review-tags">${tags.map((id) => reviewTag(id, true, id === activeTag)).join('')}</div></div>` : '';
+  }).join('')}</nav>`;
+}
+function listPage(list, heading, sub, canonical, activeNiche, activeTag = '') {
+  const ch = chips.replace(/class="chip on"/, (activeNiche || activeTag) ? 'class="chip"' : 'class="chip on"')
     .replace(new RegExp(`class="chip" href="/niche/${activeNiche}/"`), `class="chip on" href="/niche/${activeNiche}/"`);
   return page({
-    title: activeNiche ? heading : '',
+    title: (activeNiche || activeTag) ? heading : '',
     desc: sub,
     canonical,
     body: `<main class="list">
-  <section class="hero"><p class="kicker">// ${esc(activeNiche ? 'niche' : 'reviews · picks · buying guides')}</p><h1>${esc(heading)}</h1><p class="lede">${esc(sub)}</p></section>
+  <section class="hero"><p class="kicker">// ${esc(activeTag ? 'preparedness tag' : activeNiche ? 'niche' : 'reviews · picks · buying guides')}</p><h1>${esc(heading)}</h1><p class="lede">${esc(sub)}</p></section>
   ${ch}
+  ${tagPicker(activeTag)}
   <div class="grid">${list.length ? list.map(card).join('\n') : '<p class="empty">First post coming soon.</p>'}</div>
 </main>`
   });
 }
 
-write('index.html', listPage(posts, CFG.siteTitle, CFG.siteTagline, '/', ''));
+const pinned = posts.find((p) => p.slug === 'how-these-reviews-work');
+const shelves = [
+  { id: 'food', title: 'Food & Water', description: 'What can you make, what will your family eat, and what can you keep on hand?', matches: (p) => p.tags.includes('food-water') || p.slug === 'best-manual-can-opener-everyday-and-emergency' },
+  { id: 'power', title: 'Light, Power & Communication', description: 'When the lights go out, keep the things you rely on working and know who to call.', matches: (p) => ['light-power', 'communication'].some((tag) => p.tags.includes(tag)) },
+  { id: 'care', title: 'First Aid & Medications', description: 'Make a care plan that works outside your usual routine.', matches: (p) => p.tags.includes('first-aid-medications') },
+  { id: 'travel', title: 'Travel & Weather', description: 'Get where you need to go, even when the usual stops aren’t an option.', matches: (p) => p.tags.includes('travel-weather') },
+  { id: 'documents', title: 'Bags & Documents', description: 'Keep the things you’d reach for first somewhere you can actually reach them.', matches: (p) => p.tags.includes('bags-documents') },
+  { id: 'more', title: 'More to Explore', description: 'More stories from b. floore reviews.', matches: () => true }
+];
+const remaining = posts.filter((p) => p !== pinned);
+for (const shelf of shelves) {
+  shelf.posts = remaining.filter(shelf.matches);
+  for (const p of shelf.posts) remaining.splice(remaining.indexOf(p), 1);
+}
+const visibleShelves = shelves.filter((shelf) => shelf.posts.length);
+write('index.html', page({
+  title: '', desc: CFG.mission + ' ' + CFG.missionDetail, canonical: '/',
+  body: `<main class="list editorial-home">
+  ${pinned ? `<section class="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-text">
+      <p class="kicker">Start here · b. floore reviews</p>
+      <h1 id="welcome-title">${CFG.missionLines.map(esc).join("<br>")}</h1>
+      <p class="lede">${esc(CFG.missionDetail)}</p>
+      <a class="start-link" href="${pinned.url}">${esc(pinned.title)} <span aria-hidden="true">→</span></a>
+      <p class="welcome-note">By Barry Floore, owner of Stash &amp; Set. Links marked “affiliate” may earn me a commission.</p>
+    </div>
+    ${pinned.cover ? `<img class="welcome-art" src="${esc(pinned.cover)}" alt="" fetchpriority="high">` : ''}
+  </section>` : `<h1>${esc(CFG.mission)}</h1>`}
+  <section id="browse" class="browse" aria-labelledby="browse-title">
+    <div class="browse-head"><h2 id="browse-title">Find what you need</h2>
+    ${activeTags.includes('priority-bag') ? reviewTag('priority-bag') : ''}</div>
+    <nav class="shelf-jumps" aria-label="Jump to a topic">${visibleShelves.map((shelf) => `<a class="chip" href="#${shelf.id}">${esc(shelf.title)}</a>`).join('')}</nav>
+    <details class="filter-drawer"><summary>Browse by priority, level or topic</summary>${tagPicker('')}${chips}</details>
+  </section>
+  ${visibleShelves.map((shelf) => `<section id="${shelf.id}" class="editorial-shelf" aria-labelledby="${shelf.id}-heading">
+    <header class="shelf-heading"><h2 id="${shelf.id}-heading">${esc(shelf.title)}</h2><p>${esc(shelf.description)}</p></header>
+    <div class="grid">${shelf.posts.map((p) => card(p, 'h3')).join('')}</div>
+  </section>`).join('')}
+</main>`
+}));
 for (const n of niches) {
   const list = posts.filter((p) => p.niche === n);
   write(`niche/${nicheSlug(n)}/index.html`, listPage(list, nicheLabel(n), `Every ${nicheLabel(n).toLowerCase()} review and buying guide, newest first.`, `/niche/${nicheSlug(n)}/`, nicheSlug(n)));
+}
+
+for (const id of activeTags) {
+  const list = posts.filter((p) => p.tags.includes(id));
+  const t = reviewTags[id];
+  write(`tag/${id}/index.html`, listPage(list, t.label, t.desc || 'Reviews and practical stories on this topic.', tagURL(id), '', id));
 }
 
 for (const p of posts) {
@@ -230,7 +315,9 @@ for (const p of posts) {
   const jsonld = `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.summary,
     datePublished: p.date, dateModified: p.updated || p.date,
-    author: { '@type': 'Person', name: CFG.author, url: CFG.hubUrl },
+    author: p.byline.endsWith(' and the stashandset.com team')
+      ? [{ '@type': 'Person', name: 'Barry Floore', url: CFG.hubUrl }, { '@type': 'Organization', name: 'Stash & Set', url: 'https://stashandset.com/' }]
+      : { '@type': 'Person', name: p.byline || CFG.author, url: CFG.hubUrl },
     image: p.coverAbs || undefined,
     mainEntityOfPage: CFG.siteUrl + p.url
   })}</script>`;
@@ -239,9 +326,12 @@ for (const p of posts) {
     body: `<main class="post">
   <a class="back" href="/niche/${nicheSlug(p.niche)}/">← ${esc(nicheLabel(p.niche))}</a>
   <h1>${esc(p.title)}</h1>
-  <div class="meta"><span class="niche">${esc(nicheLabel(p.niche))}</span><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated ? `<span>updated ${fmtDate(p.updated)}</span>` : ''}<span>${p.minutes} min read</span></div>
+  <div class="meta"><span class="niche">${esc(nicheLabel(p.niche))}</span><span>Published <time datetime="${p.date}">${fmtDate(p.date)}</time></span><span>${p.minutes} min read</span></div>
+  ${p.updated ? `<p class="edited">Edited <time datetime="${p.updated}">${fmtDate(p.updated)}</time></p>` : ''}
+  ${p.byline ? `<p class="byline">By ${esc(p.byline)}</p>` : ''}
   ${p.affiliate ? `<aside class="disclosure">${esc(CFG.disclosure)}</aside>` : ''}
   ${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt)}">` : ''}
+  ${p.tags.length ? `<nav class="article-tags review-tags" aria-label="Article tags">${p.tags.map((id) => reviewTag(id)).join('')}</nav>` : ''}
   <article class="prose">${p.html}</article>
   ${related.length ? `<section class="related"><h3>More ${esc(nicheLabel(p.niche).toLowerCase())}</h3><div class="grid small">${related.map(card).join('')}</div></section>` : ''}
 </main>`
@@ -254,7 +344,7 @@ write('404.html', page({ title: 'Not found', desc: 'That page does not exist.', 
 const abs = (u) => CFG.siteUrl + u;
 write('feed.json', JSON.stringify({
   version: 'https://jsonfeed.org/version/1.1', title: CFG.siteTitle, home_page_url: CFG.siteUrl, feed_url: abs('/feed.json'),
-  items: posts.map((p) => ({ id: abs(p.url), url: abs(p.url), title: p.title, summary: p.summary, date_published: p.date + 'T12:00:00Z', tags: [nicheLabel(p.niche)], image: p.coverAbs || undefined }))
+  items: posts.map((p) => ({ id: abs(p.url), url: abs(p.url), title: p.title, summary: p.summary, date_published: p.date + 'T12:00:00Z', tags: [nicheLabel(p.niche), ...p.tags.map((id) => reviewTags[id].label)], image: p.coverAbs || undefined }))
 }, null, 1));
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
@@ -265,6 +355,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${esc(CFG.siteUrl)}/</loc></url>
 ${niches.map((n) => `<url><loc>${esc(abs('/niche/' + nicheSlug(n) + '/'))}</loc></url>`).join('\n')}
+${activeTags.map((id) => `<url><loc>${esc(abs(tagURL(id)))}</loc></url>`).join('\n')}
 ${posts.map((p) => `<url><loc>${esc(abs(p.url))}</loc><lastmod>${p.updated || p.date}</lastmod></url>`).join('\n')}
 </urlset>`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${CFG.siteUrl}/sitemap.xml\n`);

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="An open car hatch, winter gear and snow" style="--a:#ffd18b;--b:#8adfff">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffd18b" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 313h631" stroke="var(--b)"/><path d="M109 273l17-75 62-44h180l52 30h117l40 52v38z" fill="#2b4c64" stroke="var(--b)"/><path d="M194 167h94v45H140zm108 0h57l57 45H302m78-53 77-77h83" stroke="var(--b)" fill="#193142"/>
+<circle cx="193" cy="270" r="34" fill="#111c26" stroke="var(--b)"/><circle cx="500" cy="270" r="34" fill="#111c26" stroke="var(--b)"/>
+<path d="M442 222l16-57h58l19 57z" stroke="var(--a)" fill="#73563f"/><path d="M460 194h47m-44 12h44" stroke="var(--a)"/>
+<path d="M108 102h30m-15-15v30m474-3h30m-15-15v30m-37 48h20m-10-10v20" stroke="var(--b)"/></g></svg>

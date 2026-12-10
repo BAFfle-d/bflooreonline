@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="Illustration of a manual can opener beside a can on a kitchen counter" style="--a:#ffca76;--b:#7cdcf3">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffca76" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M76 322h567" stroke="var(--b)"/><path d="M409 186v111c0 14 104 14 104 0V186" fill="#334f64" stroke="var(--b)"/>
+<ellipse cx="461" cy="186" rx="52" ry="15" fill="#315770" stroke="var(--b)"/><path d="M410 228c13 12 90 12 103 0m-103 46c13 12 90 12 103 0" stroke="var(--b)"/>
+<ellipse cx="546" cy="288" rx="50" ry="16" stroke="var(--a)" fill="#624930"/>
+<path d="M178 251l92-97 25 23-97 100q-17 14-29 2t9-28zm93-88-51-14-10-66q-1-17 14-19 15-2 19 15l12 41 46 16" fill="#534237" stroke="var(--a)"/>
+<path d="M284 135h39l18 18-11 30-31 4-21-20z" fill="#2c4f60" stroke="var(--b)"/><circle cx="310" cy="159" r="10" stroke="var(--a)"/>
+<path d="M348 125l26-33m-14-12 27 21" stroke="var(--a)"/>
+</g></svg>

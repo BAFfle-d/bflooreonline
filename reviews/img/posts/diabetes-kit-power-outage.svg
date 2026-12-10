@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="A labeled organizer with a flashlight and an emergency contact card" style="--a:#ffbaa3;--b:#85dcf7">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffbaa3" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="74" y="113" width="285" height="178" rx="28" fill="#443046" stroke="var(--a)"/><path d="M155 113V91h125v22m-206 73h285m-49 0v27h21" stroke="var(--a)"/><path d="M203 221h28m-14-14v29" stroke="var(--a)"/>
+<path d="M407 112h137l16 22v126H407z" fill="#2b4756" stroke="var(--b)"/><path d="M435 150h74m-74 27h88m-88 27h60" stroke="var(--b)"/>
+<path d="M590 133h66v42l-12 20v71h-42v-71l-12-20z" fill="#715343" stroke="var(--a)"/></g></svg>

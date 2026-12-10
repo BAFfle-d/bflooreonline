@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="Illustration of an everyday dinner and a household taste-test checklist" style="--a:#ffca7b;--b:#9aded1">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffca7b" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="252" cy="238" rx="133" ry="82" fill="#344a60" stroke="var(--b)"/><ellipse cx="252" cy="238" rx="104" ry="61" stroke="var(--b)"/>
+<path d="M182 245q6-22 28-25t38 9q12-18 34-15t33 23q-21 35-66 28-30 7-67-20z" fill="#79603c" stroke="var(--a)"/><path d="M224 199l5-27m34 30 6-29" stroke="var(--a)"/>
+<path d="M437 98h149l30 29v179H437z" fill="#38474e" stroke="var(--b)"/>
+<path d="M464 157l11 9 20-23m-31 58 11 9 20-23m-31 58 11 9 20-23m24-74h64m-64 44h64m-64 44h64" stroke="var(--a)"/>
+</g></svg>

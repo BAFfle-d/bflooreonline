@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="A household checklist beside a packed bag" style="--a:#ffab89;--b:#8bdeef">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#77939c" opacity=".16"/></pattern><radialGradient id="bg"><stop stop-color="#263946"/><stop offset="1" stop-color="#0c151c"/></radialGradient></defs>
+<rect width="720" height="405" fill="url(#bg)"/><rect width="720" height="405" fill="url(#g)"/>
+<path d="M34 86V38h47m558 0h47v48M34 319v48h47m558 0h47v-48" fill="none" stroke="#ffab89" opacity=".42" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="101" y="64" width="235" height="247" rx="16" fill="#413244" stroke="var(--a)"/><path d="M164 64v-9h109v26H164z" fill="#684657"/><path d="M147 135l11 10 20-27m-31 75 11 10 20-27m-31 75 11 10 20-27m32-99h78m-78 58h78m-78 58h78" stroke="var(--a)"/>
+<path d="M435 167q3-34 37-34t39 34m-89 3h104l32 68v75H393v-75z" fill="#24475c" stroke="var(--b)"/><rect x="430" y="241" width="87" height="49" rx="12" fill="#386076" stroke="var(--b)"/></g></svg>
