@@ -17,6 +17,7 @@ HOW TO USE THIS FILE (delete this paragraph):
 3. niche groups posts on the site. Labels live in site.config.js.
 4. Upload it to reviews/posts/ on GitHub. The site rebuilds itself in about a minute.
    A file name starting with _ (like this one) is never published.
+5. For each new public Stash & Set article, make one organic Pinterest Pin after the article is live. Use a 2:3 version of the article art with a short, readable hook and descriptive alt text. Link directly to the final article URL with utm_source=pinterest, utm_medium=organic_social, utm_campaign=editorial, and utm_content set to the article slug. Check for an existing Pin before posting, use the StashAndSet Everyday Ready board, and record the verified Pin URL in the publishing handoff. Do not boost or start an ad.
 
 Open with the verdict. Readers and Google both reward the answer up top.
 
