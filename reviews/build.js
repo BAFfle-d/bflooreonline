@@ -196,7 +196,7 @@ ${og.image ? `<meta property="og:image" content="${esc(og.image)}">\n<meta name=
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Space+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>${CSS}</style>
 ${jsonld}
-</head>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script></head>
 <body>
 <header class="top">
   <a class="brand" href="/"><span class="b">b</span><span>reviews</span></a>

@@ -74,7 +74,7 @@ function page({ title, desc, canonical, body, jsonld, boot, end }) {
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>${fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8')}</style>
 ${jsonld || ''}
-</head>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script></head>
 <body>
 <a class="skip" href="#name">Skip to resume</a>
 <div class="statusbar">
